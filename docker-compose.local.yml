@@ -1,0 +1,13 @@
+# Local-only overrides for viewing the app on this machine.
+# Use with: docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+# Publishes the web container on http://localhost:3000 and replaces the
+# server's external Caddy network with a self-managed local one.
+services:
+  web:
+    ports:
+      - "3000:80"
+
+networks:
+  caddy-public:
+    external: false
+    name: devcard-local
